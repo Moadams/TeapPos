@@ -1,0 +1,51 @@
+# Laravel
+/vendor/
+.env
+!/env.example
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+
+# Composer
+/composer.phar
+
+# Node / Frontend
+/node_modules/
+/npm-debug.log*
+/yarn-debug.log*
+/yarn-error.log*
+/pnpm-debug.log*
+
+# Build outputs
+/public/hot
+/public/storage
+/public/mix-manifest.json
+/public/build
+
+# IDEs & Editors
+/.idea/
+/.vscode/
+/*.sublime-project
+/*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# PHPUnit
+/.phpunit.result.cache
+/phpunit.xml
+
+# Laravel caches
+/bootstrap/cache/*.php
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
