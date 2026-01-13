@@ -137,7 +137,9 @@
                             <div class="col-sm-6">
                                 {{ Form::select('customer_id', $customers, $customer, ['class' => 'form-control select customer_select', 'id' => 'customer', 'required' => 'required', 'placeholder' => __('Select Customer') ]) }}
                                 {{ Form::hidden('vc_name_hidden', '', ['id' => 'vc_name_hidden']) }}
-
+                                <a href="#" data-size="xl" data-url="{{ route('customer.create') }}" data-ajax-popup="true" data-title="{{ __('Create New Customer') }}" class="btn btn-sm btn-link mt-2" id="create_customer_link">
+                                    <i class="ti ti-plus"></i> {{ __('Create New Customer') }}
+                                </a>
                             </div>
                             <div class="col-sm-6">
                                 {{ Form::select('warehouse_id', $warehouses, $warehouseId, ['class' => 'form-control select warehouse_select ', 'id' => 'warehouse', 'required' => 'required' ]) }}

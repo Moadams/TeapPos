@@ -141,7 +141,7 @@ class CustomerController extends Controller
             }
 
 
-            return redirect()->route('customer.index')->with('success', __('Customer successfully created.'));
+            return redirect()->back()->with('success', __('Customer successfully created.'));
         }
         else
         {
