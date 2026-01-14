@@ -21,6 +21,11 @@
                         <div class="text-dark "><b>{{ __('Warehouse Name') }}: </b>
                             {!! $details['warehouse']['details'] !!}
                         </div>
+                        @if(!empty($details['payment_method']))
+                            <div class="text-dark mt-2"><b>{{ __('Payment Method') }}: </b>
+                                {{ $details['payment_method'] === 'mobile_money' ? __('Mobile Money') : __('Cash') }}
+                            </div>
+                        @endif
                     </div>
                 </div>
                 <div class="row mt-2">
@@ -113,7 +118,11 @@
 
                 <button class="btn btn-success payment-done-btn rounded mt-2 float-right" data-url="{{ route('pos.printview') }}" data-ajax-popup="true" data-size="sm"
                         data-bs-toggle="tooltip" data-title="{{ __('POS Invoice') }}">
-                    {{ __('Cash Payment') }}
+                    @if(!empty($details['payment_method']) && $details['payment_method'] === 'mobile_money')
+                        {{ __('Momo Payment') }}
+                    @else
+                        {{ __('Cash Payment') }}
+                    @endif
                 </button>
 
             @endif
@@ -153,6 +162,7 @@
                 warehouse_name: $('#warehouse_name_hidden').val(),
                 discount : $('#discount_hidden').val(),
                 quotation_id : $('#quotation_id').val(),
+                payment_method : $('#payment_method').val(),
 
             },
             beforeSend: function () {

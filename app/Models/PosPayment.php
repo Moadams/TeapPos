@@ -11,6 +11,7 @@ class PosPayment extends Model
         'date',
         'amount',
         'discount',
+        'payment_method',
         'created_by',
 
     ];

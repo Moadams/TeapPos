@@ -223,6 +223,7 @@ $(document).on('click', 'a[data-ajax-popup="true"], button[data-ajax-popup="true
     if ($('#quotation_id').length > 0) {
         data['quotation_id'] = $('#quotation_id').val();
     }
+    data['payment_method'] = $('#payment_method_hidden').val();
     $.ajax({
         url: url,
         data: data,

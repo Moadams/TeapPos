@@ -261,12 +261,17 @@
                                             {{ Form::number('discount', $discount, ['class' => ' form-control discount', 'required' => 'required', 'placeholder' => __('Discount')]) }}
                                             {{ Form::hidden('discount_hidden', $discount, ['id' => 'discount_hidden']) }}
                                         </div>
-                                        <button type="button" class="btn btn-primary rounded" data-ajax-popup="true"
-                                            data-size="xl" data-align="centered" data-url="{{ route('pos.create') }}"
-                                            data-title="{{ __('POS Invoice') }}"
-                                            @if (session($lastsegment) && !empty(session($lastsegment)) && count(session($lastsegment)) > 0) @else disabled="disabled" @endif>
-                                            {{ __('PAY') }}
-                                        </button>
+                                        <div class="d-flex gap-2 align-items-center">
+                                            {{ Form::select('payment_method', ['cash' => __('Cash'), 'mobile_money' => __('Mobile Money')], 'cash', ['class' => 'form-control select payment_method_select', 'id' => 'payment_method', 'required' => 'required' ]) }}
+                                            {{ Form::hidden('payment_method_hidden', '', ['id' => 'payment_method_hidden']) }}
+                                            
+                                            <button type="button" class="btn btn-primary rounded" data-ajax-popup="true"
+                                                data-size="xl" data-align="centered" data-url="{{ route('pos.create') }}"
+                                                data-title="{{ __('POS Invoice') }}"
+                                                @if (session($lastsegment) && !empty(session($lastsegment)) && count(session($lastsegment)) > 0) @else disabled="disabled" @endif>
+                                                {{ __('PAY') }}
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="sub-total-right flex-1">
                                         <div class="d-flex align-items-center justify-content-sm-end mb-2">
@@ -381,6 +386,7 @@
             $( "#warehouse_name_hidden" ).val($('.warehouse_select').val());
             $( "#discount_hidden").val($('.discount').val());
             $( "#quotation_id").val($('.quotation').val());
+            $('#payment_method_hidden').val($('#payment_method').val());
             $(function () {
                 getProductCategories();
             });
@@ -399,7 +405,7 @@
 
             $( '#warehouse' ).change(function() {
                var ware_id = $( "#warehouse" ).val();
-                searchProducts(url,'','0',ware_id);
+                searchProducts(url,'','0',ware_id,'name');
             });
 
             $( '.customer_select' ).change(function() {
@@ -424,6 +430,10 @@
 
                     }
                 });
+            });
+
+            $('#payment_method').on('change', function () {
+                $('#payment_method_hidden').val($(this).val());
             });
 
 
@@ -457,6 +467,7 @@
 
 
             function searchProducts(url, value, cat_id, war_id = '0', type) {
+                var session_key = $('#empty_cart').val();
                 $.ajax({
                     type: 'GET',
                     url: url,
@@ -647,6 +658,7 @@
                         warehouse_name: $('#warehouse_name_hidden').val(),
                         discount : $('#discount_hidden').val(),
                         quotation_id : $('#quotation_id').val(),
+                        payment_method : $('#payment_method_hidden').val(),
 
                     },
                     beforeSend: function () {

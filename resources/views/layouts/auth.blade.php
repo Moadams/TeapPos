@@ -126,12 +126,8 @@
 </head>
 
 <body class="{{ $themeColor }}">
-    <div class="custom-login">
-        <div class="login-bg-img">
-            <img src="{{ isset($setting['color_flag']) && $setting['color_flag'] == 'false' ? asset('assets/images/auth/'.$color.'.svg') : asset('assets/images/auth/theme-3.svg') }}" class="login-bg-1">
-            <img src="{{ asset('assets/images/auth/common.svg') }}" class="login-bg-2">
-        </div>
-        <div class="bg-login bg-primary"></div>
+    <div class="custom-login" style="background-image: url('{{ asset('assets/images/auth/man.jpeg') }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+        
         <div class="custom-login-inner">
             <header class="dash-header">
                 <nav class="navbar navbar-expand-md default">
@@ -177,7 +173,7 @@
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <span>&copy; {{ date('Y') }}
+                                <span style="color: white;">&copy; {{ date('Y') }}
                                     {{ App\Models\Utility::getValByName('footer_text') ? App\Models\Utility::getValByName('footer_text') : config('app.name', 'Storego Saas') }}
                                 </span>
                             </div>

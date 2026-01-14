@@ -97,6 +97,7 @@ class PosController extends Controller
                 'user' => $user != null ? $user->toArray() : [],
                 'date' => date('Y-m-d'),
                 'pay' => 'show',
+                'payment_method' => $request->payment_method ?? 'cash',
             ];
 
             if (!empty($details['customer'])) {
@@ -269,6 +270,7 @@ class PosController extends Controller
                     $total = $mainsubtotal - $discount;
                     $posPayment->discount = $discount;
                     $posPayment->discount_amount = $total;
+                    $posPayment->payment_method = $request->payment_method ?? 'cash';
                     $posPayment->save();
 
                     session()->forget('pos');
