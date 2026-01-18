@@ -38,6 +38,9 @@
                 {!! isset($details['customer']['phone_number']) ? __('Phone').':  ' . $details['customer']['phone_number'] : '' !!}
             </div>
             <div>
+                {!! isset($details['customer']['shipping_address']) ? __('Shipping Address').':  ' . $details['customer']['shipping_address'] : '' !!}
+            </div>
+            <div>
                 {!! isset($details['date']) ? __('Date of POS').':  ' . $details['date'] : '' !!}
             </div>
             <div class="product-border">
@@ -80,7 +83,7 @@
             <div class="text-end ms-auto"> {{ $sales['total'] }}</div>
         </div>
 
-        <h5 class="text-center mt-3 font-label">{{__('Thank You For Shopping With Us. Please visit again.')}}</h5>
+        <h5 class="text-center mt-3 font-label">{!! isset($settings['footer_notes']) && !empty($settings['footer_notes']) ? $settings['footer_notes'] : __('Thank You For Shopping With Us. Please visit again.') !!}</h5>
 </div>
 
     <div class="justify-content-center pt-2 modal-footer">

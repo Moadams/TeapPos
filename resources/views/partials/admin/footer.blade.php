@@ -57,7 +57,7 @@
     var site_currency_symbol = '{{ $setting['site_currency_symbol'] }}';
 
 </script>
-<script src="{{ asset('js/custom.js') }}"></script>
+<script src="{{ asset('js/custom.js') }}?v={{ filemtime(public_path('js/custom.js')) }}"></script>
 
 @if($message = Session::get('success'))
     <script>

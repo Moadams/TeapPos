@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 
 class PosController extends Controller
 {
@@ -31,7 +32,9 @@ class PosController extends Controller
     {
         if (Auth::user()->can('manage pos')) {
             // session()->forget('pos');
-            $customers = Customer::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'name');
+            $customers = Customer::where('created_by', \Auth::user()->creatorId())->get()->mapWithKeys(function($customer) {
+                return [$customer->name => $customer->name . ' - ' . $customer->contact];
+            });
             $customers->prepend('Walk-in-customer', '');
             $warehouses = warehouse::select('*', \DB::raw("CONCAT(name) AS name"))->where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
             $user = Auth::user();
@@ -75,12 +78,14 @@ class PosController extends Controller
      */
     public function create(Request $request)
     {
+        Log::info('POS Create Method - Request:', $request->all());
+        
         $sess = session()->get('pos');
 
         if (Auth::user()->can('manage pos') && isset($sess) && !empty($sess) && count($sess) > 0) {
 
 
-
+            
 
             $user = Auth::user();
 
@@ -334,13 +339,25 @@ class PosController extends Controller
         }
     }
 
-    public function report()
+    public function report(Request $request)
     {
         if (\Auth::user()->can('manage pos')) {
 
-            $posPayments = Pos::where('created_by', '=', \Auth::user()->creatorId())->with(['customer', 'warehouse'])->get();
+            $query = Pos::where('created_by', '=', \Auth::user()->creatorId())->with(['customer', 'warehouse', 'posPayment']);
 
-            return view('pos.report', compact('posPayments'));
+            if ($request->filled('payment_method')) {
+                $query->whereHas('posPayment', function ($q) use ($request) {
+                    $q->where('payment_method', $request->payment_method);
+                });
+            }
+
+            $posPayments = $query->get();
+            $paymentMethods = [
+                'cash' => __('Cash'),
+                'mobile_money' => __('Mobile Money'),
+            ];
+
+            return view('pos.report', compact('posPayments', 'paymentMethods'));
         } else {
             return redirect()->back()->with('error', __('Permission Denied.'));
         }
@@ -772,7 +789,7 @@ class PosController extends Controller
             'barcodeFormat' => Auth::user()->barcodeFormat(),
         ];
 
-        return view('pos.printview', compact('details', 'sales', 'customer', 'productServices', 'barcode'));
+        return view('pos.printview', compact('details', 'sales', 'customer', 'productServices', 'barcode', 'settings'));
 
     }
 

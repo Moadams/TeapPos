@@ -236,7 +236,7 @@ else {
 <script src="{{ asset('js/site.core.js') }}"></script>
 <script src="{{ asset('js/site.js') }}"></script>
 <script src="{{ asset('js/demo.js') }} "></script>
-<script src="{{ asset('js/custom.js') }}"></script>
+<script src="{{ asset('js/custom.js') }}?v={{ filemtime(public_path('js/custom.js')) }}"></script>
 
 </body>
 

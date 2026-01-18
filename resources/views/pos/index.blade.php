@@ -355,7 +355,7 @@
 
 
     <script src="{{ asset('js/jscolor.js') }}"></script>
-    <script src="{{ asset('js/custom.js') }}"></script>
+    <script src="{{ asset('js/custom.js') }}?v={{ filemtime(public_path('js/custom.js')) }}"></script>
 
     @if ($message = Session::get('success'))
         <script>
